@@ -2,3 +2,5 @@ vendor/
 usbroot/
 *.log
 *.part
+__pycache__/
+*.pyc
