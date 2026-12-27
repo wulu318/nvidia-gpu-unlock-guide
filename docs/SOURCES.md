@@ -21,7 +21,7 @@
 
 ## 为什么固定到 v2.2.1
 
-截至快照日，GitHub `releases/latest` 返回 `v2.2.1`，它是正式发布版。`main` 和 `v2.3.0-rc5` 已加入 Turing TPC 回收、ReBAR、更多 ACPI/电源实验能力，其中 TPC/ReBAR 与 S3 唤醒存在明确不兼容记录。把实验项混入“快速解锁”会扩大风险面并让排障失去清晰基线。
+截至快照日，GitHub `releases/latest` 返回本仓库锁定的正式稳定版。上游 `main` 或更新的候选版本可能已加入 Turing TPC 回收、ReBAR、ACPI/电源等实验能力，其中 TPC/ReBAR 与 S3 唤醒存在明确不兼容记录。把实验项混入“快速解锁”会扩大风险面并让排障失去清晰基线。
 
 如未来要升级本指南：
 
