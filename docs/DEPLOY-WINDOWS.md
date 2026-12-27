@@ -21,12 +21,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\preflight.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\download-release.ps1
 ```
 
-脚本会下载上游 `v2.2.1` 发布包、校验 SHA-256，然后解压到 `vendor\nv-uefi-unlocker-v2.2.1\release`。发布包本身不包含 NVIDIA 固件；首次制作 U 盘需联网，由上游工具下载并校验固定输入。
+脚本会按 `releases/current.json` 下载上游 `v2.2.1` 发布包、校验 SHA-256，然后解压到 `vendor\nv-uefi-unlocker\release`。发布包本身不包含 NVIDIA 固件；首次制作 U 盘需联网，由上游工具下载并校验固定输入。
 
 ## 3. 生成 U 盘内容
 
 ```powershell
-cd .\vendor\nv-uefi-unlocker-v2.2.1\release
+cd .\vendor\nv-uefi-unlocker\release
 .\make-usbroot.ps1 -NoInstallPrompt -NoMarkerPrompt
 ```
 
@@ -85,8 +85,8 @@ RTX 20 系建议在制盘前，以管理员 PowerShell 运行解压目录里的 
 先保留 U 盘根目录的 `loader.log`，再在 Windows 运行：
 
 ```powershell
-.\vendor\nv-uefi-unlocker-v2.2.1\ssdiag-x86_64-windows-0.8.24.exe --inventory
-.\vendor\nv-uefi-unlocker-v2.2.1\ssdiag-x86_64-windows-0.8.24.exe
+.\vendor\nv-uefi-unlocker\ssdiag-x86_64-windows-0.8.24.exe --inventory
+.\vendor\nv-uefi-unlocker\ssdiag-x86_64-windows-0.8.24.exe
 ```
 
 不要把“日志最后一行是 FINAL”当成唯一判据。应同时确认：
