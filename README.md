@@ -96,7 +96,7 @@ Agent 进入仓库后会自动看到 [`AGENTS.md`](AGENTS.md)；更细的人类�
 
 仓库通过 GitHub Actions 每天检查上游 `releases/latest`。发现新的正式稳定版后，会自动：
 
-1. 更新 `releases/current.json`、`releases/current.tsv`、版本锁与 SHA-256。
+1. 更新 `releases/current.json`、`releases/current-manifest.txt`、版本锁与 SHA-256。
 2. 将新版本的发布说明归档到 `releases/<版本>/UPSTREAM-RELEASE.md`。
 3. 更新 README、AGENTS 和文档中的稳定版本号、提交号与关键校验值。
 4. 运行脚本与哈希自检，全部通过后自动提交到 `main`。
