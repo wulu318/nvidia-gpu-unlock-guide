@@ -80,7 +80,7 @@ Expected verified SHA-256:
 
 If a download, signature-independent hash check, or upstream pinned firmware download fails, stop. Do not substitute a different version or disable verification.
 
-The download scripts read `releases/current.json` and `releases/current.tsv`, so they always follow the repository's pinned stable release without hardcoded hashes.
+The download scripts read `releases/current.json` and `releases/current-manifest.txt`, so they always follow the repository's pinned stable release without hardcoded hashes.
 
 ## Step 4: build USB-root assets on the target
 
