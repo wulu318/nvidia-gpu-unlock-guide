@@ -59,7 +59,7 @@ Agent 进入仓库后会自动看到 [`AGENTS.md`](AGENTS.md)；更细的人类�
 3. 进入下载后的 `release` 目录。上游工具会在本机下载指定版本 NVIDIA 固件、校验并生成运行资产；本仓库不分发 NVIDIA 固件。
 
    ```powershell
-   cd .\vendor\nv-uefi-unlocker-v2.2.1\release
+   cd .\vendor\nv-uefi-unlocker\release
    .\make-usbroot.ps1 -NoInstallPrompt -NoMarkerPrompt
    ```
 
@@ -90,7 +90,18 @@ Agent 进入仓库后会自动看到 [`AGENTS.md`](AGENTS.md)；更细的人类�
 - 不刷 VBIOS，断电后恢复；不要使用会写系统 ESP、改永久 BootOrder、自动执行或格式化磁盘的捷径。
 - 失败、STOP、驱动异常或长时间卡死时，**同一次启动内不要重试**。彻底断电，拔掉 U 盘，按原系统启动，再保存 `loader.log` 排障。
 - 解锁后 Tensor 发射率上升，会提高瞬态电流和散热压力。先撤掉超频/降压，确认默频稳定，再逐步调优。
-- 纯解锁状态不应与 `tpc_unlock`、ReBAR、ACPI patch 或高功耗 VBIOS 混为一谈。上游 `main` 的 `v2.3.0-rc5` 已包含新的实验能力，本指南故意不把它们放进默认流程。
+- 纯解锁状态不应与 `tpc_unlock`、ReBAR、ACPI patch 或高功耗 VBIOS 混为一谈。上游 `main` 或预发布版可能已包含新的实验能力，本指南故意不把它们放进默认流程。
+
+## 自动更新
+
+仓库通过 GitHub Actions 每天检查上游 `releases/latest`。发现新的正式稳定版后，会自动：
+
+1. 更新 `releases/current.json`、`releases/current.tsv`、版本锁与 SHA-256。
+2. 将新版本的发布说明归档到 `releases/<版本>/UPSTREAM-RELEASE.md`。
+3. 更新 README、AGENTS 和文档中的稳定版本号、提交号与关键校验值。
+4. 运行脚本与哈希自检，全部通过后自动提交到 `main`。
+
+自动更新不跟踪预发布版或 `main`，也不启用 TPC、ReBAR 等实验路径。需要立即检查时，可在 GitHub Actions 页面手动运行 `Sync upstream stable release`。
 
 ## 仓库内容
 
@@ -102,12 +113,16 @@ NOTICE.md                          上游 GPL-2.0、NVIDIA 固件与商标归属
 docs/DEPLOY-WINDOWS.md             Windows + USB 稳定版流程
 docs/FAQ-AND-RECOVERY.md           收益边界、丢锁、睡眠与恢复
 docs/SOURCES.md                    上游来源、快照和核查方法
+releases/current.json              自动更新读取的当前稳定版配置
+releases/current-manifest.txt      当前下载清单与 SHA-256
 releases/v2.2.1/SHA256SUMS.txt     从上游发布说明核对过的固定哈希
 releases/v2.2.1/RELEASE.lock.json  机器可读版本锁
 scripts/download-release.ps1       下载并校验官方发布资产
 scripts/download-release.sh        同上，Linux/macOS 可用
 scripts/preflight.ps1              Windows 只读硬件/卷检查
 scripts/preflight.sh               Linux 只读检查
+scripts/sync-upstream.py           上游正式版同步器
+.github/workflows/sync-upstream.yml 每日自动更新工作流
 ```
 
 ## 许可与归属
