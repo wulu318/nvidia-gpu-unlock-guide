@@ -76,9 +76,11 @@ Expected verified SHA-256:
 
 - `nv-uefi-unlocker-v2.2.1.zip`: `581fb4106a884c38f5a3b5049dab4aef88f32c3c396c35744068806eac19584e`
 - `ssdiag-x86_64-windows-0.8.24.exe`: `38efa4da231ebbd38c39fd0c4a79857f1b1a3b18f0484a58ec39ddb69ccd32de`
-- `SHA256SUMS.2.2.1`: `3aa96f932867246db34514f9fa5e9701c8d15208d7dfdd4d6b1e7ae53a459205`
+- `releases/current-manifest.txt` must exactly match every digest in `releases/current.json`
 
 If a download, signature-independent hash check, or upstream pinned firmware download fails, stop. Do not substitute a different version or disable verification.
+
+The download scripts read `releases/current.json` and `releases/current.tsv`, so they always follow the repository's pinned stable release without hardcoded hashes.
 
 ## Step 4: build USB-root assets on the target
 
